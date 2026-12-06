@@ -167,6 +167,13 @@ button{font:inherit}
 .hc .price{font-family:var(--f-mono);font-size:20px;font-weight:500}
 .hc .price small{font-family:var(--f-body);font-size:12px;color:var(--ink2);font-weight:400}
 .hc ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.hnum{flex:none;width:24px;height:24px;border-radius:50%;background:var(--dc);color:var(--card);font-family:var(--f-mono);font-size:12px;display:grid;place-items:center;margin-top:2px}
+.dist{width:100%;border-collapse:collapse;font-size:13px}
+.dist td{padding:3px 0;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.dist td+td{text-align:right;white-space:nowrap;padding-left:10px}
+.dist tr.jr td{color:var(--ink);font-weight:700}
+.hmap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.hlegend li{grid-template-columns:26px minmax(0,1fr) 0}
 
 /* tasks */
 .task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
@@ -230,6 +237,7 @@ table.t td.num{text-align:right;font-family:var(--f-mono);white-space:nowrap}
   .task{grid-template-columns:minmax(0,1fr)}
   .task .side{justify-items:start;text-align:left}
   .drow{grid-template-columns:minmax(0,1fr)}
+  .hmap{grid-template-columns:minmax(0,1fr)}
   .who-chip{display:none}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
@@ -256,7 +264,7 @@ var FLIGHTS=[
 
 var PLACES={
   airport:{n:'福岡機場（國際線）',q:'福岡空港 国際線ターミナル',lat:33.5859,lon:130.4592},
-  hotel:{n:'福岡酒店（暫定：大倉酒店）',q:'ホテルオークラ福岡',lat:33.5957,lon:130.4048},
+  hotel:{n:'福岡酒店（博多駅一帶，投票中）',q:'博多駅',lat:33.5905,lon:130.4215},
   dazaifu:{n:'太宰府天滿宮',q:'太宰府天満宮',lat:33.5215,lon:130.5349},
   musashiza:{n:'すみ劇場 むさし坐',q:'すみ劇場 むさし坐 渡辺通',lat:33.5848,lon:130.4027},
   yufuinSt:{n:'由布院駅',q:'由布院駅',lat:33.2663,lon:131.3552},
@@ -286,7 +294,7 @@ var DAYS=[
   areas:[{name:'福岡市＋太宰府',pts:['airport','hotel','dazaifu','musashiza']}],
   items:[
    {t:'07:50',title:'UO600 香港 → 福岡 11:55',mode:'飛機',p:'airport',desc:'05:50 前到香港機場客運大樓 2（HK Express 喺 U 行），櫃位開機前 60 分鐘截止。入境同攞行李約 45–60 分鐘。出發前填好 Visit Japan Web。'},
-   {t:'13:00',title:'去酒店寄存行李',mode:'的士',p:'hotel',desc:'15:00 先可以入住，先寄存行李。去大倉酒店（中洲川端）搭的士約 25 分鐘；或者搭國際線巴士去博多駅（約 25 分鐘），再轉地鐵 5 分鐘。'},
+   {t:'13:00',title:'去酒店寄存行李',mode:'的士',p:'hotel',desc:'15:00 先可以入住，先寄存行李。國際線搭直行巴士去博多駅約 20–25 分鐘，酒店喺博多駅附近。'},
    {t:'13:30',title:'酒店附近午餐',mode:'食',desc:'川端通商店街或者博多駅：博多拉麵、明太子。'},
    {t:'14:30',title:'西鐵去太宰府',mode:'西鐵',desc:'天神 → 二日市 → 太宰府，約 35 分鐘。'},
    {t:'15:15',title:'太宰府天滿宮',mode:'步行',p:'dazaifu',tags:['已決定'],desc:'一家人一齊去。參道食梅枝餅（推介 かさの家）、隈研吾設計嘅 Starbucks。本殿 2026 年完成大修。開放 06:30–18:30。心字池嘅太鼓橋有梯級。'},
@@ -297,7 +305,7 @@ var DAYS=[
  {id:'d2',n:2,date:'1月19日（二）',title:'ゆふいんの森・由布院',color:'var(--d2)',night:'由布院溫泉旅館',
   areas:[{name:'由布院',pts:['yufuinSt','yunotsubo','kinrinko','kirara']}],
   items:[
-   {t:'08:30',title:'退房，大行李留喺酒店',mode:'步行',p:'hotel',desc:'第 4 晚再住同一間，大行李寄存 2 晚（訂房時寫低）。每人只帶細袋去由布院同別府。地鐵去博多駅約 5 分鐘。'},
+   {t:'08:30',title:'退房，大行李留喺酒店',mode:'步行',p:'hotel',desc:'第 4 晚再住同一間，大行李寄存 2 晚（訂房時寫低）。每人只帶細袋去由布院同別府。行去博多駅。'},
    {t:'09:17',title:'ゆふいんの森 1號：博多 → 由布院 11:31',mode:'JR',tags:['特色列車','已決定'],desc:'JR 官網月曆：1 月 19 日呢班用第一代（Ⅰ世）車廂行駛，即係 1989 年原版綠色高底盤列車，約 2 小時 14 分。車上有 buffet 同紀念印章。12 月 19 日 10:00 開賣座位，用北九州 Pass 免費劃位。'},
    {t:'11:45',title:'由布院駅 → 湯之坪街道午餐',mode:'步行',p:'yunotsubo',desc:'駅內有足湯。湯之坪街道由駅行到金鱗湖約 1.5 公里。'},
    {t:'13:30',title:'金鱗湖＋湯之坪街道',mode:'步行',p:'kinrinko',desc:'金鱗湖行一圈約 15 分鐘。街上有蛋糕卷、可樂餅、雜貨。'},
@@ -328,21 +336,21 @@ var DAYS=[
    {t:'13:45',title:'九州鐵道紀念館',mode:'步行',p:'railmuseum',tags:['火車迷'],desc:'舊車輛、模擬駕駛、迷你鐵路（大人都可以坐，¥300）。09:00–17:00，入場約 ¥300–500（要再確認）。'},
    {t:'15:00',title:'門司港懷舊區',mode:'步行',p:'bluewing',desc:'藍翼橋 15:00、16:00 開橋。舊門司三井俱樂部、關門海峽景色。'},
    {t:'16:30',title:'門司港 → 小倉 → 博多',mode:'JR',desc:'小倉轉ソニック或きらめき，約 45 分鐘（北九州 Pass 用得）。'},
-   {t:'18:15',title:'返酒店入住，攞返大行李',mode:'地鐵',p:'hotel',desc:'博多駅搭地鐵去中洲川端約 5 分鐘。'},
-   {t:'19:00',title:'晚餐：博多水炊き とり田 博多本店',mode:'食',p:'toriden',tags:['已決定','要訂位'],desc:'雞湯鍋，室內又暖，啱媽媽。喺下川端，大倉酒店行過去約 3 分鐘。網上（TableCheck）訂位，水炊き要按人數點，用餐 120 分鐘。電話 092-272-0920。'},
-   {t:'21:00',title:'媽媽返酒店休息',mode:'步行',p:'hotel',desc:''},
+   {t:'18:15',title:'返酒店入住，攞返大行李',mode:'步行',p:'hotel',desc:'酒店喺博多駅附近。'},
+   {t:'19:00',title:'晚餐：博多水炊き とり田 博多本店',mode:'食',p:'toriden',tags:['已決定','要訂位'],desc:'雞湯鍋，室內又暖，啱媽媽。博多駅搭地鐵去中洲川端 5 分鐘，再行 3 分鐘。網上（TableCheck）訂位，水炊き要按人數點，用餐 120 分鐘。電話 092-272-0920。'},
+   {t:'21:00',title:'媽媽返酒店休息',mode:'的士',p:'hotel',desc:'的士去博多駅一帶約 10 分鐘，送媽媽上車。'},
    {t:'21:15',title:'宵夜：中洲屋台（可選）',mode:'食',p:'nakasu',optional:true,tags:['可選'],desc:'Charlotte、Clinton、Lorraine 飲啤酒傾偈。那珂川邊嘅屋台，約 18:00–24:00；每檔 7–8 個位，有啲收「お通し」。推介：やまちゃん（拉麵）、武ちゃん（餃子）、伸龍（燒拉麵、明太子雞翼）。夜晚好凍，著夠衣服。'}
   ]},
  {id:'d5',n:5,date:'1月22日（五）',title:'大濠公園・酵素浴・鰻魚飯 → 回港',color:'var(--d5)',night:'—（18:00 航班）',
   areas:[{name:'福岡市',pts:['hotel','ohori','en','fuuna','tenjin','airport']}],
   items:[
    {t:'08:30',title:'早餐，退房，行李寄存酒店',mode:'步行',p:'hotel',desc:''},
-   {t:'09:15',title:'大濠公園',mode:'地鐵',p:'ohori',tags:['已決定'],desc:'中洲川端搭地鐵去大濠公園約 7 分鐘。湖邊散步，湖邊 Starbucks，日本庭園 ¥250。'},
+   {t:'09:15',title:'大濠公園',mode:'地鐵',p:'ohori',tags:['已決定'],desc:'博多駅搭地鐵去大濠公園約 11 分鐘。湖邊散步，湖邊 Starbucks，日本庭園 ¥250。'},
    {t:'11:00',title:'えん發酵溫熱木浴 福岡店',mode:'步行',p:'en',tags:['願望清單','要訂位'],desc:'檜木粉發酵浴，私人半個室，約 90 分鐘（其中浸 15 分鐘）。由大濠公園行約 15 分鐘，赤坂けやき通 5 樓。11:00 開門，電話 092-406-3378。要問：價錢、男女可唔可以同一間房。媽媽可以選擇唔做，喺附近 cafe 休息。'},
    {t:'12:45',title:'午餐：博多うなぎ屋 藤う那 天神本店',mode:'食',p:'fuuna',tags:['Lorraine 推介'],desc:'鰻魚飯，Lorraine 朋友推介。大名 西鉄グランドホテル 1 樓，由えん行約 10 分鐘。11:00–21:00，冇定休日。另一間分店喺博多駅東。'},
    {t:'13:50',title:'天神買手信',mode:'步行',p:'tenjin',desc:'大丸、岩田屋、天神地下街。2026 年 11 月起日本改為「先付稅、離境退稅」，記得留收據。'},
-   {t:'14:45',title:'返酒店攞行李',mode:'地鐵',p:'hotel',desc:'天神搭地鐵去中洲川端 2 分鐘。'},
-   {t:'15:00',title:'的士去機場國際線',mode:'的士',p:'airport',desc:'約 25 分鐘。4 人連行李要叫大型的士，或者分 2 架。'},
+   {t:'14:45',title:'返酒店攞行李',mode:'地鐵',p:'hotel',desc:'天神搭地鐵去博多駅 5 分鐘。'},
+   {t:'15:00',title:'巴士或的士去機場國際線',mode:'巴士',p:'airport',desc:'博多駅筑紫口有直行巴士，約 20–25 分鐘；的士約 15 分鐘（4 人連行李要大型的士，或者分 2 架）。'},
    {t:'15:30',title:'機場：退稅、check-in、食嘢',mode:'步行',p:'airport',desc:'HK Express 櫃位開機前 60 分鐘截止（17:00），要再確認福岡嘅時間。'},
    {t:'18:00',title:'UO639 福岡 → 香港 21:00',mode:'飛機',p:'airport',desc:'到香港機場客運大樓 1。'}
   ]}
@@ -366,28 +374,38 @@ var VOTES=[
 ];
 
 var HOTEL_NIGHTS=[
- {id:'n1',label:'第 1 及第 4 晚',dates:'1月18日（一）＋1月21日（四）',area:'福岡',color:'var(--d1)',
-  note:'兩晚住同一間，19–21 日寄存大行李。兩晚要分開兩張單訂。價錢係每間房每晚（2 人，冇早餐）。JR九州ホテル ブラッサム博多中央 18 日同 21 日已經冇房，所以拎走咗。',
+ {id:'n1',label:'第 1 及第 4 晚',dates:'1月18日（一）＋1月21日（四）',area:'福岡',color:'var(--d1)',sortByDist:true,
+  note:'全部每間每晚 HK$800 以下，18 日同 21 日都有房（2026 年 12 月 6 日 Booking.com）。冇早餐。價錢係最平房型，可能係雙人床；要兩張床，訂房時揀 twin。兩晚住同一間，要分開兩張單訂，19–21 日寄存大行李。大倉酒店（每間約 HK$1,054）超出 HK$800，所以拎走咗。',
+  keys:[{n:'博多駅（JR、地鐵、機場巴士）',lat:33.5897,lon:130.4207,jr:true,map:true},{n:'中洲川端站（とり田、中洲屋台）',lat:33.5945,lon:130.4065,map:true},{n:'天神',lat:33.5906,lon:130.3995},{n:'福岡機場國際線',lat:33.5859,lon:130.4592,car:true}],
   cands:[
-   {id:'okura',jp:'ホテルオークラ福岡（大倉酒店）',en:'Hotel Okura Fukuoka',score:'8.7',price:1054,unit:'每間每晚（Superior Twin）',pros:['五星，18 日同 21 日都有房','中洲川端站直達：行去とり田、中洲屋台、櫛田神社好近','地鐵去博多駅 5 分鐘、去機場約 10 分鐘'],extra:'包早餐每間約 HK$1,396。',cancel:'2027-01-15 前免費取消',urls:[['18 日','https://www.booking.com/hotel/jp/okura-fukuoka.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-d1a9f77e57dc0b65'],['21 日','https://www.booking.com/hotel/jp/okura-fukuoka.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-dc91505d1cf0259c']],q:'ホテルオークラ福岡'},
-   {id:'mars',jp:'マースガーデンホテル博多',en:'Mars Garden Hotel Hakata',score:'8.6',price:765,unit:'每間每晚（約）',pros:['最平','博多駅筑紫口行 2 分鐘'],extra:'',cancel:'',urls:[['18 日','https://www.booking.com/hotel/jp/sunroute-hakata.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-3c5da5eb6ec988ac'],['21 日','https://www.booking.com/hotel/jp/sunroute-hakata.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-dc91505d1cf0259c']],q:'マースガーデンホテル博多'},
-   {id:'oriental',jp:'オリエンタルホテル福岡 博多ステーション',en:'Oriental Hotel Fukuoka Hakata Station',score:'8.3',price:'1,598–1,958',unit:'每間每晚（21 日／18 日）',pros:['博多駅筑紫口，機場巴士站好近'],extra:'比上次查貴咗。',cancel:'',urls:[['18 日','https://www.booking.com/hotel/jp/centraza-hakata-fukuoka.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-3c5da5eb6ec988ac'],['21 日','https://www.booking.com/hotel/jp/centraza-hakata-fukuoka.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-71da35126a038373']],q:'オリエンタルホテル福岡 博多ステーション'}]},
+   {id:'clio',jp:'ホテルクリオコート博多',en:'Hotel Clio Court Hakata',score:'8.0',price:'751／793',unit:'每間每晚（18 日／21 日）',lat:33.589744,lon:130.422223,pros:['博多駅筑紫口正對面'],urls:[['18 日','https://www.booking.com/hotel/jp/clio-court-hakata.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-84edf462acb6021e'],['21 日','https://www.booking.com/hotel/jp/clio-court-hakata.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e5beec809d595fc']],q:'ホテルクリオコート博多'},
+   {id:'mars',jp:'マースガーデンホテル博多',en:'Mars Garden Hotel Hakata',score:'8.6',price:'765／765',unit:'每間每晚（18 日／21 日）',lat:33.591457,lon:130.421941,pros:['博多駅筑紫口','評分高'],urls:[['18 日','https://www.booking.com/hotel/jp/sunroute-hakata.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-2f7de753b69dc639'],['21 日','https://www.booking.com/hotel/jp/sunroute-hakata.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e5beec809d595fc']],q:'マースガーデンホテル博多'},
+   {id:'toyo',jp:'東洋ホテル',en:'Toyo Hotel',score:'8.0',price:'367／524',unit:'每間每晚（18 日／21 日）',lat:33.591754,lon:130.422851,pros:['最平','博多駅筑紫口'],extra:'舊式酒店，房間較細。',urls:[['18 日','https://www.booking.com/hotel/jp/toyo-fukuoka.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-84edf462acb6021e'],['21 日','https://www.booking.com/hotel/jp/toyo-fukuoka.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e5beec809d595fc']],q:'東洋ホテル 博多'},
+   {id:'kokos',jp:'KOKO HOTEL 博多新幹線口',en:'KOKO HOTEL Hakata Shinkansenguchi',score:'8.1',price:'674／698',unit:'每間每晚（18 日／21 日）',lat:33.590089,lon:130.424453,pros:['博多駅筑紫口'],extra:'有公眾浴場，有紋身唔啱用。',urls:[['18 日','https://www.booking.com/hotel/jp/wing-international-hakata-shinkansenguchi.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-84edf462acb6021e'],['21 日','https://www.booking.com/hotel/jp/wing-international-hakata-shinkansenguchi.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e5beec809d595fc']],q:'KOKO HOTEL 博多新幹線口'},
+   {id:'viainn',jp:'ヴィアイン博多口駅前',en:'Via Inn Hakataguchi Ekimae',score:'8.8',price:'715／770',unit:'每間每晚（18 日／21 日）',lat:33.590944,lon:130.416749,pros:['評分最高','博多駅博多口（去中洲、天神嗰邊）'],urls:[['18 日','https://www.booking.com/hotel/jp/via-inn-hakataguchi-ekimae.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-2f7de753b69dc639'],['21 日','https://www.booking.com/hotel/jp/via-inn-hakataguchi-ekimae.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e5beec809d595fc']],q:'ヴィアイン博多口駅前'},
+   {id:'nest',jp:'ネストホテル博多駅前',en:'Nest Hotel Hakata Station',score:'8.0',price:'759／789',unit:'每間每晚（18 日／21 日）',lat:33.591524,lon:130.416353,pros:['博多駅博多口'],urls:[['18 日','https://www.booking.com/hotel/jp/nest-hotel-hakata-ekimae.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-84edf462acb6021e'],['21 日','https://www.booking.com/hotel/jp/nest-hotel-hakata-ekimae.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e5beec809d595fc']],q:'ネストホテル博多駅前'},
+   {id:'kokoh',jp:'KOKO HOTEL 博多駅前',en:'KOKO HOTEL Hakata Station',score:'8.2',price:'561／674',unit:'每間每晚（18 日／21 日）',lat:33.588509,lon:130.416195,pros:['博多駅博多口'],urls:[['18 日','https://www.booking.com/hotel/jp/wing-international-select-hakataekimae.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-84edf462acb6021e'],['21 日','https://www.booking.com/hotel/jp/wing-international-select-hakataekimae.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e5beec809d595fc']],q:'KOKO HOTEL 博多駅前'},
+   {id:'apagion',jp:'アパホテル〈博多祇園駅前〉',en:'APA Hotel Hakata Gion Ekimae',score:'8.1',price:'501／668',unit:'每間每晚（18 日／21 日）',lat:33.593318,lon:130.414879,pros:['地鐵祇園站門口','行去櫛田神社、運河城、中洲較近'],urls:[['18 日','https://www.booking.com/hotel/jp/apa-hakata-gion-ekimae.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-84edf462acb6021e'],['21 日','https://www.booking.com/hotel/jp/apa-hakata-gion-ekimae.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-13ca58039239c618']],q:'アパホテル 博多祇園駅前'},
+   {id:'apahie',jp:'アパホテル〈博多東比恵駅前〉',en:'APA Hotel Hakata Higashihieekimae',score:'8.3',price:'469／547',unit:'每間每晚（18 日／21 日）',lat:33.589502,lon:130.430863,pros:['地鐵東比恵站門口，去機場 1 個站'],extra:'離博多駅較遠，去由布院搭火車要先搭 1 個站地鐵。',urls:[['18 日','https://www.booking.com/hotel/jp/apahoteru-bo-duo-dong-bi-hui-yi-qian-fu-gang-shi.html?aid=8132308&checkin=2027-01-18&checkout=2027-01-19&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-84edf462acb6021e'],['21 日','https://www.booking.com/hotel/jp/apahoteru-bo-duo-dong-bi-hui-yi-qian-fu-gang-shi.html?aid=8132308&checkin=2027-01-21&checkout=2027-01-22&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e5beec809d595fc']],q:'アパホテル 博多東比恵駅前'}]},
  {id:'n2',label:'第 2 晚',dates:'1月19日（二）',area:'由布院',color:'var(--d2)',
-  note:'價錢係每間房 2 人、一泊二食、含稅，全部房有自己嘅溫泉。由布院 風の森而家每間約 HK$5,300，超出預算，所以拎走咗。',
+  note:'頭兩間係 Clinton 揀，Charlotte 同 Lorraine 二揀一；第三間係新加。全部房內有私人溫泉，一泊二食（晚餐＋早餐）。',
+  keys:[{n:'由布院駅（JR）',lat:33.2663,lon:131.3552,jr:true,map:true},{n:'湯之坪街道',lat:33.2671,lon:131.3620,map:true},{n:'金鱗湖',lat:33.2667,lon:131.3692,map:true}],
   cands:[
-   {id:'kirara',jp:'由布岳一望の宿 きらら',en:'Yufudake Ichibo no Yado Kirara',score:'9.0',price:3109,unit:'每間（Superior 34㎡）',bath:'房內半露天溫泉',pros:['望到由布岳','有床（twin）＋榻榻米','只收大人，靜'],extra:'Deluxe 離れ（61㎡）每間 HK$3,484。',cancel:'2027-01-11 前免費取消',urls:[['19 日','https://www.booking.com/hotel/jp/ryokan-kirara.html?aid=8132308&checkin=2027-01-19&checkout=2027-01-20&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-cb7d291d5c50d0c6']],q:'由布岳一望の宿 きらら'},
-   {id:'yasuha',jp:'ゆふいん泰葉',en:'Yufuin Yasuha',score:'8.3',price:3675,unit:'每間（Superior 離れ）',bath:'房內露天溫泉',pros:['免費接送','望到由布岳'],extra:'Deluxe 離れ每間 HK$3,919。免費取消期比之前早咗。',cancel:'2027-01-04 前免費取消',urls:[['19 日','https://www.booking.com/hotel/jp/yufuin-yasuha.html?aid=8132308&checkin=2027-01-19&checkout=2027-01-20&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-6070a5cc224058ac']],q:'ゆふいん泰葉'}]},
+   {id:'kirara',jp:'由布岳一望の宿 きらら（美星）',en:'Yufudake Ichibo no Yado Kirara',score:'9.0',price:'3,109–3,484',unit:'每間（2 人，一泊二食）',bath:'房內半露天溫泉',lat:33.254449,lon:131.362799,pros:['山景，房間望到由布岳','高級雙床房 34㎡：HK$3,109','豪華房（離れ）61㎡：HK$3,484','有床＋榻榻米，只收大人'],cancel:'2027-01-11 前免費取消',urls:[['19 日','https://www.booking.com/hotel/jp/ryokan-kirara.html?aid=8132308&checkin=2027-01-19&checkout=2027-01-20&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-cb7d291d5c50d0c6']],q:'由布岳一望の宿 きらら'},
+   {id:'yasuha',jp:'ゆふいん泰葉（安葉）',en:'Yufuin Yasuha',score:'8.3',price:'3,675–3,919',unit:'每間（2 人，一泊二食）',bath:'房內露天溫泉',lat:33.274874,lon:131.366774,pros:['山坡上，望到由布岳','Superior 離れ：HK$3,675','Deluxe 離れ：HK$3,919','有免費接送'],cancel:'2027-01-04 前免費取消',urls:[['19 日','https://www.booking.com/hotel/jp/yufuin-yasuha.html?aid=8132308&checkin=2027-01-19&checkout=2027-01-20&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-6070a5cc224058ac']],q:'ゆふいん泰葉'},
+   {id:'gettouan',jp:'由布院 月燈庵',en:'Yufuin Gettouan',score:'8.8',price:4073,unit:'每間（本館和室 32㎡，2 人，一泊二食）',bath:'房內露天溫泉',lat:33.280606,lon:131.35063,pros:['新加：五星旅館，喺樹林入面，好靜','每間房都有自己嘅露天風呂'],extra:'比預算多 HK$73。另一個選擇：牧場の家（評分 9.2），私人溫泉房每間 HK$4,212。',cancel:'2027-01-11 前免費取消',urls:[['19 日','https://www.booking.com/hotel/jp/yufuin-gettouan.html?aid=8132308&checkin=2027-01-19&checkout=2027-01-20&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-8e32eab0f07bdacd']],q:'由布院 月燈庵'}]},
  {id:'n3',label:'第 3 晚',dates:'1月20日（三）',area:'別府',color:'var(--d3)',
-  note:'價錢係每間房 2 人、一泊二食、含稅，全部房有自己嘅溫泉。別府 昭和園而家露天風呂房超出預算，所以拎走咗。',
+  note:'全部房內有私人溫泉，一泊二食（晚餐＋早餐）。價錢係 2026 年 12 月 5 日 Booking.com 嘅價。',
+  keys:[{n:'別府駅（JR）',lat:33.2793,lon:131.5005,jr:true,map:true},{n:'鐵輪地獄（海地獄）',lat:33.3164,lon:131.4722,map:true},{n:'明礬湯之花小屋',lat:33.3222,lon:131.4605,map:true}],
   cands:[
-   {id:'matsubaya',jp:'料亭 松葉屋',en:'Ryotei Matsubaya',score:'9.2',price:3825,unit:'每間（別館 60㎡）',bath:'房內露天溫泉',pros:['評分最高','觀海寺山上，望到別府灣','料亭，食物出名'],extra:'兩款露天風呂房各剩 1 間，啱啱夠 2 間，要快啲訂。離鐵輪地獄較遠，的士約 15 分鐘。',cancel:'2027-01-16 前免費取消',urls:[['20 日','https://www.booking.com/hotel/jp/matsubaya.html?aid=8132308&checkin=2027-01-20&checkout=2027-01-21&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-f044f77f649d4311']],q:'料亭 松葉屋 別府'},
-   {id:'nagomitsuki',jp:'別府 なごみ月',en:'Beppu Nagomitsuki',score:'8.8',price:3023,unit:'每間（Superior 43㎡）',bath:'房內半露天溫泉',pros:['全部房有溫泉','只收大人','有免費接送'],extra:'Deluxe 離れ（48㎡）剩 1 間，HK$3,210。',cancel:'2027-01-12 前免費取消',urls:[['20 日','https://www.booking.com/hotel/jp/ryokan-nagomitsuki.html?aid=8132308&checkin=2027-01-20&checkout=2027-01-21&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-f930bc4291e10ffe']],q:'別府 なごみ月'},
-   {id:'haruki',jp:'SEKIYA RESORT 別邸はる樹',en:'SEKIYA RESORT Bettei Haruki',score:'8.6',price:4083,unit:'每間（房內露天風呂）',bath:'房內露天溫泉',pros:['新加：喺新別府，近鐵輪地獄','房間喺地面層'],extra:'比預算多 HK$83。',cancel:'2027-01-16 前免費取消',urls:[['20 日','https://www.booking.com/hotel/jp/bettei-haruki.html?aid=8132308&checkin=2027-01-20&checkout=2027-01-21&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e004f21f2bf9993']],q:'SEKIYA RESORT 別邸はる樹'}]}
+   {id:'matsubaya',jp:'料亭 松葉屋',en:'Ryotei Matsubaya',score:'9.2',price:3825,unit:'每間（別館 60㎡，2 人，一泊二食）',bath:'房內露天溫泉',lat:33.281548,lon:131.47609,pros:['評分最高','觀海寺山上，望到別府灣','料亭，食物出名'],extra:'兩款露天風呂房各剩 1 間，啱啱夠 2 間，要快啲訂。',cancel:'2027-01-16 前免費取消',urls:[['20 日','https://www.booking.com/hotel/jp/matsubaya.html?aid=8132308&checkin=2027-01-20&checkout=2027-01-21&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-f044f77f649d4311']],q:'料亭 松葉屋 別府'},
+   {id:'nagomitsuki',jp:'別府 なごみ月',en:'Beppu Nagomitsuki',score:'8.8',price:3023,unit:'每間（Superior 43㎡，2 人，一泊二食）',bath:'房內半露天溫泉',lat:33.316764,lon:131.496676,pros:['最平','只收大人','有免費接送'],extra:'Deluxe 離れ（48㎡）剩 1 間，HK$3,210。',cancel:'2027-01-12 前免費取消',urls:[['20 日','https://www.booking.com/hotel/jp/ryokan-nagomitsuki.html?aid=8132308&checkin=2027-01-20&checkout=2027-01-21&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-f930bc4291e10ffe']],q:'別府 なごみ月'},
+   {id:'haruki',jp:'SEKIYA RESORT 別邸はる樹',en:'SEKIYA RESORT Bettei Haruki',score:'8.6',price:4083,unit:'每間（2 人，一泊二食）',bath:'房內露天溫泉',lat:33.308901,lon:131.480862,pros:['喺新別府，近鐵輪地獄','房間喺地面層'],extra:'比預算多 HK$83。',cancel:'2027-01-16 前免費取消',urls:[['20 日','https://www.booking.com/hotel/jp/bettei-haruki.html?aid=8132308&checkin=2027-01-20&checkout=2027-01-21&no_rooms=2&group_adults=4&selected_currency=HKD&label=mcp_rid-1e004f21f2bf9993']],q:'SEKIYA RESORT 別邸はる樹'}]}
 ];
 
 var TASKS=[
- {id:'t1',title:'訂福岡酒店（1月18日＋21日，2 間房，同一間）',due:'2026-12-08',note:'推介大倉酒店，兩晚都有房，分開兩張單訂。寫低：19–21 日寄存大行李。'},
- {id:'t2',title:'訂由布院旅館（1月19日，2 間房內溫泉）',due:'2026-12-08',note:'きらら 1 月 11 日前免費取消；泰葉 1 月 4 日前。'},
+ {id:'t1',title:'訂福岡酒店（1月18日＋21日，2 間房，同一間）',due:'2026-12-08',note:'喺「酒店」分頁投票，全部每間 HK$800 以下。兩晚分開兩張單訂，寫低：19–21 日寄存大行李。'},
+ {id:'t2',title:'訂由布院旅館（1月19日，2 間房內溫泉，一泊二食）',due:'2026-12-08',note:'Charlotte 同 Lorraine 揀：きらら（1 月 11 日前免費取消）、泰葉（1 月 4 日前）或月燈庵。'},
  {id:'t3',title:'訂別府旅館（1月20日，2 間房內溫泉）',due:'2026-12-08',note:'松葉屋露天風呂房只剩 2 間。'},
  {id:'t4',title:'訂 すみ劇場 むさし坐（1月18日 18:30，4 位）',due:'2026-12-15',note:'電話 092-791-4866，可以請酒店幫手打。'},
  {id:'t5',title:'訂 えん 酵素浴（1月22日 11:00）',due:'2026-12-22',note:'問價錢、男女同房、長者適唔適合。'},
@@ -495,7 +513,7 @@ function vOverview(){
   h+='</div>';
   h+='<section class="card stack prose"><h3>點樣用</h3><ul>'+
     '<li>行程已經定咗。仲要揀嘅係酒店：去「酒店」分頁撳「我鍾意呢間」，再喺「決定」分頁按「複製我的意見」，WhatsApp 傳俾 Clinton。</li>'+
-    '<li>標住「要再確認」嘅資料，出發前要再睇一次。酒店價錢係 2026 年 12 月 5 日 Booking.com 嘅價。</li></ul>'+
+    '<li>標住「要再確認」嘅資料，出發前要再睇一次。酒店價錢係 2026 年 12 月 5–6 日 Booking.com 嘅價。</li></ul>'+
     '<p class="small muted" style="margin:0">共享版本最後更新：'+esc(s.updated||'—')+'</p></section>';
   return h;
 }
@@ -562,8 +580,8 @@ function loopSvg(){
   s+='</svg>';
   return s;
 }
-function pinMap(area,color){
-  var pts=area.pts.map(function(k){return PLACES[k];});
+function pinMap(area,color){return drawPins(area.pts.map(function(k,i){var p=PLACES[k];return {lat:p.lat,lon:p.lon,label:String(i+1),fill:color};}),color,area.name+' 地圖',false);}
+function drawPins(pts,color,aria,noLine){
   var W=420,H=280,P=36;
   var lat0=pts.reduce(function(a,p){return a+p.lat;},0)/pts.length, k=Math.cos(lat0*Math.PI/180);
   var xs=pts.map(function(p){return p.lon*k;}), ys=pts.map(function(p){return -p.lat;});
@@ -579,12 +597,12 @@ function pinMap(area,color){
   var kmPerPx=111.32/sc, nice=[0.2,0.5,1,2,5,10,20,50], len=nice[0];
   for(var i=0;i<nice.length;i++){if(nice[i]/kmPerPx<=120)len=nice[i];}
   var barPx=len/kmPerPx;
-  var s='<svg class="pinmap" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(area.name)+' 地圖">';
+  var s='<svg class="pinmap" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(aria)+'">';
   s+='<rect width="'+W+'" height="'+H+'" class="mapbg"/>';
   for(var gx=0;gx<=W;gx+=42)s+='<line x1="'+gx+'" y1="0" x2="'+gx+'" y2="'+H+'" class="grid"/>';
   for(var gy=0;gy<=H;gy+=42)s+='<line x1="0" y1="'+gy+'" x2="'+W+'" y2="'+gy+'" class="grid"/>';
-  s+='<polyline points="'+XY.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" style="fill:none;stroke:'+color+';stroke-width:2.5px;stroke-dasharray:5 6;stroke-linecap:round"/>';
-  XY.forEach(function(p,i){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="11" class="pin" style="fill:'+color+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" class="pinnum">'+(i+1)+'</text>';});
+  if(!noLine)s+='<polyline points="'+XY.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" style="fill:none;stroke:'+color+';stroke-width:2.5px;stroke-dasharray:5 6;stroke-linecap:round"/>';
+  XY.forEach(function(p,i){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="11" class="pin" style="fill:'+pts[i].fill+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" class="pinnum">'+esc(pts[i].label)+'</text>';});
   s+='<g transform="translate(16,'+(H-16)+')"><line x1="0" y1="0" x2="'+barPx.toFixed(1)+'" y2="0" class="bar"/><line x1="0" y1="-4" x2="0" y2="4" class="bar"/><line x1="'+barPx.toFixed(1)+'" y1="-4" x2="'+barPx.toFixed(1)+'" y2="4" class="bar"/><text x="'+(barPx/2).toFixed(1)+'" y="-7" text-anchor="middle" class="maptxt">'+len+' 公里</text></g>';
   s+='<g transform="translate('+(W-22)+',24)"><path d="M0 -12 L6 6 L0 2 L-6 6 Z" class="north"/><text x="0" y="20" text-anchor="middle" class="maptxt">N</text></g>';
   s+='</svg>';
@@ -610,21 +628,39 @@ function whoBanner(){
   return '<section class="card stack"><div class="who-pick"><b>我係：</b>'+VOTERS.map(function(p){return '<button class="chip" data-act="who" data-v="'+p.id+'" aria-pressed="'+(me===p.id)+'">'+esc(p.name)+'</button>';}).join('')+'</div>'+
     (me?'':'<p class="small muted" style="margin:0">先揀你係邊個，複製意見時先知係邊個嘅。</p>')+'</section>';
 }
+function distKm(a,b){var R=6371,toR=Math.PI/180,dLa=(b.lat-a.lat)*toR,dLo=(b.lon-a.lon)*toR;var h=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a.lat*toR)*Math.cos(b.lat*toR)*Math.sin(dLo/2)*Math.sin(dLo/2);return 2*R*Math.asin(Math.sqrt(h));}
+function travelText(d,car){var road=d*1.3;if(!car&&road<=1.6)return '行 '+Math.max(1,Math.round(road/4.5*60))+' 分鐘';return '車 '+Math.max(3,Math.round(road/25*60+2))+' 分鐘';}
+function distTable(c,keys){
+  return '<table class="dist"><tbody>'+keys.map(function(k){var d=distKm(c,k);return '<tr'+(k.jr?' class="jr"':'')+'><td>'+esc(k.n)+'</td><td class="mono">'+d.toFixed(1)+' km</td><td class="mono">'+travelText(d,k.car)+'</td></tr>';}).join('')+'</tbody></table>';
+}
+function hotelMap(n,cands){
+  var keys=n.keys.filter(function(k){return k.map;});
+  var pts=keys.map(function(k,i){return {lat:k.lat,lon:k.lon,label:String.fromCharCode(65+i),fill:'var(--ink)'};})
+    .concat(cands.map(function(c,i){return {lat:c.lat,lon:c.lon,label:String(i+1),fill:n.color};}));
+  return '<div class="hmap"><div class="mapbox">'+drawPins(pts,n.color,n.area+' 酒店地圖',true)+'</div><ul class="maplist hlegend">'+
+    keys.map(function(k,i){return '<li style="--dc:var(--ink)"><span class="num">'+String.fromCharCode(65+i)+'</span><span>'+esc(k.n)+'</span><span></span></li>';}).join('')+
+    cands.map(function(c,i){return '<li style="--dc:'+n.color+'"><span class="num">'+(i+1)+'</span><span>'+esc(c.jp)+'</span><span></span></li>';}).join('')+
+    '</ul></div>';
+}
 function vHotels(){
   var s=S();
   var h=whoBanner();
-  h+='<p class="small muted" style="margin:0">預算：每間房每晚最多 HK$4,000。2 間房：Clinton＋Charlotte 一間，Lorraine＋媽媽一間。價錢同房數係 2026 年 12 月 5 日喺 Booking.com 查到，會變。</p>';
+  h+='<p class="small muted" style="margin:0">2 間房：Clinton＋Charlotte 一間，Lorraine＋媽媽一間。撳「我鍾意呢間」投票，再去「決定」分頁按「複製我的意見」傳俾 Clinton。距離係直線距離，時間係大約（行路或者搭車）。</p>';
   HOTEL_NIGHTS.forEach(function(n){
     var key='hotel-'+n.id, chosen=s.hotelPick[n.id], booked=!!s.hotelBooked[n.id];
+    var jr=n.keys.filter(function(k){return k.jr;})[0];
+    var cands=n.cands.slice();
+    if(n.sortByDist&&jr)cands.sort(function(a,b){return distKm(a,jr)-distKm(b,jr);});
     h+='<section class="card stack" style="--dc:'+n.color+';border-top:6px solid var(--dc)"><div class="section-head"><div><span class="eyebrow">'+esc(n.label)+' · '+esc(n.dates)+'</span><h2>'+esc(n.area)+'</h2></div><div class="row">'+
       (chosen?'<span class="stamp">已揀</span>':'')+(booked?'<span class="pill ok">已訂</span>':'<span class="pill warn">未訂</span>')+
       (editMode?'<button class="btn small" data-act="hbooked" data-night="'+n.id+'">'+(booked?'改為未訂':'標記已訂')+'</button>':'')+
-      '</div></div><p class="small muted" style="margin:0">'+esc(n.note)+'</p><div class="hcands">'+
-      n.cands.map(function(c){
+      '</div></div><p class="small muted" style="margin:0">'+esc(n.note)+'</p>'+hotelMap(n,cands)+'<div class="hcands">'+
+      cands.map(function(c,i){
         var mine=picks[key]===c.id, vs=votersOf(key,c.id), isChosen=chosen===c.id;
-        return '<div class="hc'+(isChosen?' chosen':'')+'"><div><div class="hn">'+esc(c.jp)+'</div><div class="he">'+esc(c.en)+'</div></div>'+
-          '<div class="row"><span class="pill mono">Booking '+esc(c.score)+'</span>'+(c.bath?'<span class="pill onsen">'+esc(c.bath)+'</span>':'')+'</div>'+
+        return '<div class="hc'+(isChosen?' chosen':'')+'"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="hnum" style="--dc:'+n.color+'">'+(i+1)+'</span><div><div class="hn">'+esc(c.jp)+'</div><div class="he">'+esc(c.en)+'</div></div></div>'+
+          '<div class="row"><span class="pill mono">Booking '+esc(c.score)+'</span>'+(c.bath?'<span class="pill onsen">'+esc(c.bath)+'</span><span class="pill ok">晚餐＋早餐</span>':'<span class="pill">冇早餐</span>')+'</div>'+
           '<div class="price">'+priceText(c.price)+' <small>'+esc(c.unit)+'</small></div>'+
+          distTable(c,n.keys)+
           '<ul>'+c.pros.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+(c.extra?'<li>'+esc(c.extra)+'</li>':'')+(c.cancel?'<li>'+esc(c.cancel)+'</li>':'')+'</ul>'+
           '<div class="row">'+c.urls.map(function(u){return '<a class="btn small ghost" href="'+esc(u[1])+'" target="_blank" rel="noopener">Booking '+esc(u[0])+' ↗</a>';}).join('')+'<a class="btn small ghost" href="'+gmap(c.q)+'" target="_blank" rel="noopener">地圖 ↗</a></div>'+
           '<div class="row"><button class="btn small '+(mine?'primary':'')+'" data-act="pick" data-vote="'+key+'" data-v="'+c.id+'" aria-pressed="'+mine+'">'+(mine?'✓ 我鍾意':'我鍾意呢間')+'</button>'+
@@ -753,8 +789,8 @@ function vInfo(){
     '<tr><th>合計</th><th></th><th style="text-align:right" class="mono">約 ¥16,000</th></tr><tr><th>北九州 3 日 Pass（2026 年 4 月價）</th><th>1/19–21</th><th style="text-align:right" class="mono">¥15,000</th></tr></tbody></table></div>'+
     '<p class="small muted" style="margin:0">除咗第一行（JR 官網價），其他係估算。Pass 每人大約慳 ¥1,000，仲可以免費劃位。Pass 唔包山陽新幹線（小倉↔博多）。</p></section>';
   h+='<section class="card stack"><h3>預算估算（4 人）</h3><div class="tablebox"><table class="t"><thead><tr><th>項目</th><th style="text-align:right">大約</th></tr></thead><tbody>'+
-    tr2('機票（已訂）','—')+tr2('福岡酒店 2 晚 × 2 間（大倉，冇早餐）','HK$4,200')+tr2('由布院旅館 1 晚 × 2 間（一泊二食）','HK$6,200–7,400')+tr2('別府旅館 1 晚 × 2 間（一泊二食）','HK$6,000–8,200')+tr2('JR 北九州 3 日 Pass × 4','¥60,000')+tr2('其他交通（西鐵、地鐵、的士）','約 ¥6,000／人')+tr2('景點門票（地獄、紀念館、庭園）','約 ¥3,500／人')+tr2('えん酵素浴','要問價')+
-    '</tbody></table></div><p class="small muted" style="margin:0">酒店價錢係 Booking.com 2026 年 12 月 5 日嘅價，會變。午餐、第 1、4 日晚餐同手信未計。</p></section>';
+    tr2('機票（已訂）','—')+tr2('福岡酒店 2 晚 × 2 間（每間 HK$800 以下，冇早餐）','HK$1,800–3,200')+tr2('由布院旅館 1 晚 × 2 間（一泊二食）','HK$6,200–8,200')+tr2('別府旅館 1 晚 × 2 間（一泊二食）','HK$6,000–8,200')+tr2('JR 北九州 3 日 Pass × 4','¥60,000')+tr2('其他交通（西鐵、地鐵、的士）','約 ¥6,000／人')+tr2('景點門票（地獄、紀念館、庭園）','約 ¥3,500／人')+tr2('えん酵素浴','要問價')+
+    '</tbody></table></div><p class="small muted" style="margin:0">酒店價錢係 Booking.com 2026 年 12 月 5–6 日嘅價，會變。午餐、第 1、4 日晚餐同手信未計。</p></section>';
   h+='<section class="card stack prose"><h3>要再確認</h3><ul>'+
     ['HK Express 福岡櫃位截止時間同行李額度','1 月 18 日朝早去機場嘅交通（機場快線頭班車時間）','太宰府西鐵班次','むさし坐 定休日同訂位方法','えん 價錢、男女同房','九州鐵道紀念館入場費（¥300 定 ¥500）','地獄巡禮共通券價錢','日本新退稅制度細節'].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+
     '</ul></section>';
