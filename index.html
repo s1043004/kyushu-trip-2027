@@ -247,7 +247,7 @@ table.t td.num{text-align:right;font-family:var(--f-mono);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 <div id="app"><p class="boot">載入中…</p></div>
-<script type="application/json" id="trip-state">{"v":2,"updated":"2026-12-19","decisions":{"route":"a","d1pm":"a","d2train":"b","d3move":"a","d4am":"b","d5am":"a"},"hotelPick":{},"hotelBooked":{},"tasks":{"t1":{"owner":"clinton","status":"done","note":""},"t2":{"owner":"wife","status":"done","note":""},"t3":{"owner":"wife","status":"done","note":""},"t4":{"owner":"wife","status":"todo","note":""},"t5":{"owner":"wife","status":"todo","note":""},"t6":{"owner":"clinton","status":"done","note":""},"t7":{"owner":"clinton","status":"done","note":""},"t8":{"owner":"clinton","status":"done","note":""},"t9":{"owner":"clinton","status":"todo","note":""},"t10":{"owner":"sis","status":"todo","note":""},"t11":{"owner":"sis","status":"todo","note":""},"t12":{"owner":"sis","status":"todo","note":""},"t13":{"owner":"clinton","status":"todo","note":""},"t14":{"owner":"clinton","status":"todo","note":""},"t15":{"owner":"clinton","status":"todo","note":""},"t19":{"owner":"wife","status":"todo","note":""},"t20":{"owner":"clinton","status":"todo","note":""},"t21":{"owner":"clinton","status":"todo","note":""},"t22":{"owner":"clinton","status":"done","note":""},"t25":{"owner":"clinton","status":"todo","note":""},"t26":{"owner":"sis","status":"todo","note":""},"t27":{"owner":"clinton","status":"todo","note":""}},"family":{"wife":{"k":{"route":"a","d1pm":"b","d2train":"a","d3move":"a","d4am":"b","d4dinner":"b","d5am":"a"},"c":[],"n":{},"t":"2026-11-22"},"sis":{"k":{"route":"a","d1pm":"a","d2train":"a","d3move":"a","d4am":"b","d4dinner":"a","d5am":"a"},"c":[],"n":{"general":"想有一餐係食鰻魚飯，朋友推介藤う那，唔知你哋識唔識其他地方。"},"t":"2026-11-26"}}}</script>
+<script type="application/json" id="trip-state">{"v":2,"updated":"2026-12-20","decisions":{"route":"a","d1pm":"a","d2train":"b","d3move":"a","d4am":"b","d5am":"a","dinners":"a"},"hotelPick":{},"hotelBooked":{},"tasks":{"t1":{"owner":"clinton","status":"done","note":""},"t2":{"owner":"wife","status":"done","note":""},"t3":{"owner":"wife","status":"done","note":""},"t4":{"owner":"wife","status":"todo","note":""},"t5":{"owner":"wife","status":"todo","note":""},"t6":{"owner":"clinton","status":"done","note":""},"t7":{"owner":"clinton","status":"done","note":""},"t8":{"owner":"clinton","status":"done","note":""},"t9":{"owner":"clinton","status":"todo","note":""},"t10":{"owner":"sis","status":"todo","note":""},"t11":{"owner":"sis","status":"todo","note":""},"t12":{"owner":"sis","status":"todo","note":""},"t13":{"owner":"clinton","status":"todo","note":""},"t14":{"owner":"clinton","status":"todo","note":""},"t15":{"owner":"clinton","status":"todo","note":""},"t19":{"owner":"wife","status":"done","note":""},"t20":{"owner":"clinton","status":"todo","note":""},"t21":{"owner":"clinton","status":"todo","note":""},"t22":{"owner":"clinton","status":"done","note":""},"t25":{"owner":"clinton","status":"todo","note":""},"t26":{"owner":"sis","status":"todo","note":""},"t27":{"owner":"clinton","status":"todo","note":""}},"family":{"wife":{"k":{"route":"a","d1pm":"b","d2train":"a","d3move":"a","d4am":"b","d4dinner":"b","d5am":"a"},"c":[],"n":{},"t":"2026-11-22"},"sis":{"k":{"route":"a","d1pm":"a","d2train":"a","d3move":"a","d4am":"b","d4dinner":"a","d5am":"a"},"c":[],"n":{"general":"想有一餐係食鰻魚飯，朋友推介藤う那，唔知你哋識唔識其他地方。"},"t":"2026-11-26"}}}</script>
 <script id="trip-app">(function main(){
 "use strict";
 var PAGE_HEAD='<title>北九州家庭遊 2027</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">';
@@ -323,7 +323,7 @@ var DAYS=[
    {t:'14:30',title:'西鐵去太宰府',mode:'西鐵',desc:'博多駅搭地鐵去天神 5 分鐘，再搭西鐵：天神 → 二日市 → 太宰府，約 35 分鐘。'},
    {t:'15:15',title:'太宰府天滿宮',mode:'步行',p:'dazaifu',tags:['已決定'],desc:'一家人一齊去。參道食梅枝餅（推介 かさの家）、隈研吾設計嘅 Starbucks。本殿 2026 年完成大修。開放 06:30–18:30。心字池嘅太鼓橋有梯級。'},
    {t:'17:15',title:'西鐵：太宰府 → 天神',mode:'西鐵',desc:'約 40 分鐘。天神搭地鐵去中洲川端 1 個站，再行 3 分鐘；或者由天神行 15 分鐘。'},
-   {t:'18:30',title:'晚餐：博多水炊き とり田 博多本店',mode:'食',p:'toriden',tags:['建議對調','要訂位'],desc:'由第 4 日搬過嚟。雞湯鍋，室內又暖，第一晚食暖胃，啱媽媽。下川端町，中洲川端站行 3 分鐘。網上（TableCheck）訂位，水炊き要按人數點，用餐 120 分鐘；24 小時內取消要付全數。電話 092-272-0920。',links:[LINKS.toriden]},
+   {t:'18:30',title:'晚餐：博多水炊き とり田 博多本店',mode:'食',p:'toriden',tags:['已訂位'],desc:'已訂：4 位，桌座。博多コース ¥8,800／人，另加刺身拼盤（4 人 ¥10,560），到店付款。雞湯鍋，室內又暖，第一晚食暖胃，啱媽媽。下川端町，中洲川端站行 3 分鐘。用餐 120 分鐘；遲到 15 分鐘冇聯絡會自動取消；24 小時內取消或者改人數要付全數。電話 092-272-0920。',links:[LINKS.toriden]},
    {t:'20:30',title:'的士返酒店',mode:'的士',p:'hotel',desc:'約 10 分鐘。或者中洲川端搭地鐵去博多 5 分鐘，再行 6 分鐘。'}
   ]},
  {id:'d2',n:2,date:'1月19日（二）',title:'特急ゆふ・由布院',color:'var(--d2)',night:'由布岳一望の宿 美星（已訂）',
@@ -362,7 +362,7 @@ var DAYS=[
    {t:'15:00',title:'門司港懷舊區',mode:'步行',p:'bluewing',desc:'藍翼橋 15:00、16:00 開橋。舊門司三井俱樂部、關門海峽景色。'},
    {t:'16:30',title:'門司港 → 小倉 → 博多',mode:'JR',desc:'小倉轉ソニック或きらめき，約 45 分鐘（北九州 Pass 用得），大約 17:45 到博多。'},
    {t:'17:45',title:'博多駅 → LAMP LIGHT BOOKS HOTEL 入住',mode:'地鐵',p:'hotel4',desc:'博多駅搭地鐵空港線去天神 6 分鐘，再行約 8 分鐘（大名）。大行李已經用ヤマト送到酒店，入住時攞。'},
-   {t:'19:00',title:'晚餐：博多炉端スタイル 笑う魚',mode:'食',p:'warau',tags:['願望清單','要訂位','建議對調'],desc:'由第 1 日搬過嚟。大名嘅爐端燒居酒屋，長浜市場直送海鮮，喺吧枱前面燒。散叫，平均每人約 ¥4,000，可以食少啲，留肚去屋台。17:00–翌日 02:00，每日開。由酒店行約 2 分鐘。Google 地圖網上預約；電話 050-1720-0547。',links:[LINKS.warau,LINKS.warauWeb]},
+   {t:'19:00',title:'晚餐：博多炉端スタイル 笑う魚',mode:'食',p:'warau',tags:['願望清單','要訂位'],desc:'大名嘅爐端燒居酒屋，長浜市場直送海鮮，喺吧枱前面燒。散叫，平均每人約 ¥4,000，可以食少啲，留肚去屋台。17:00–翌日 02:00，每日開。由酒店行約 2 分鐘。Google 地圖網上預約；電話 050-1720-0547。',links:[LINKS.warau,LINKS.warauWeb]},
    {t:'20:45',title:'媽媽返酒店休息',mode:'步行',p:'hotel4',desc:'酒店就喺附近，一個人陪媽媽行返去約 2 分鐘。'},
    {t:'21:00',title:'宵夜：中洲屋台（可選）',mode:'食',p:'nakasu',optional:true,tags:['可選'],desc:'Charlotte、Clinton、Lorraine 飲啤酒傾偈。由笑う魚搭的士去中洲約 6 分鐘，或者行約 20 分鐘；天神屋台（渡辺通一帶）更近，行約 10 分鐘。那珂川邊嘅屋台，約 18:00–24:00；每檔 7–8 個位，有啲收「お通し」。推介：やまちゃん（拉麵）、武ちゃん（餃子）、伸龍（燒拉麵、明太子雞翼）。夜晚好凍，著夠衣服。食完搭的士返酒店（約 5 分鐘），或者行約 20 分鐘。'}
   ]},
@@ -427,7 +427,7 @@ var TASKS=[
  {id:'t8',title:'劃位：特急ゆふ 73 由布院→別府（1月20日 12:32）',due:'2026-12-20',note:'已劃位：2 號車 8A、8B、9A、9B。網上劃位費 ¥4,000（4 人）。',links:[LINKS.jrseat]},
  {id:'t9',title:'劃位：ソニック 別府→小倉（1月21日）',due:'2026-12-20',note:'網上劃位喺日本時間 12 月 21 日（一）10:00 開賣，即係多倫多 12 月 20 日（日）晚上 8:00。每人 ¥1,000–1,500；或者 1 月 18 日換 Pass 時喺車站櫃位免費劃位。',links:[LINKS.jrseat]},
  {id:'t27',title:'換 JR Pass，攞劃位車票（4 人）',due:'2027-01-18',note:'帶 Klook 憑證、4 本護照，同埋網上劃位嗰張信用卡。福岡機場 JR Pass 兌換櫃位 09:00–17:00（第 1 日落機就可以換）；博多駅 07:00–22:00。1 月 19 日 10:11 開車前一定要攞到劃位車票。',links:[LINKS.jrpick]},
- {id:'t19',title:'訂 とり田 博多本店（1月18日 18:30，4 位）',due:'2026-12-18',note:'TableCheck 網上訂；水炊き要按人數點；24 小時內取消收全數。',links:[LINKS.toriden]},
+ {id:'t19',title:'訂 とり田 博多本店（1月18日 18:30，4 位）',due:'2026-12-18',note:'已訂（TableCheck）：桌座，博多コース × 4（¥35,200），另加刺身拼盤 ¥10,560，到店付款。24 小時內取消或者改人數收全數。',links:[LINKS.toriden]},
  {id:'t25',title:'電郵 LAMP LIGHT：代收ヤマト大行李',due:'2027-01-12',note:'講明 1 月 19 日由静鉄プレジオ寄出，1 月 21 日到，寫訂房人全名。睇「酒店」分頁「大行李安排」。',links:[LINKS.lampMail]},
  {id:'t26',title:'訂 藤う那 天神本店（1月22日 12:45，4 位）',due:'2027-01-08',note:'Savor Japan 有中文網上訂位；或者打 092-732-0606。',links:[LINKS.fuuna]},
  {id:'t10',title:'預約美星接送',due:'2027-01-10',note:'由布院駅 → 美星（免費），同埋退房去湯之坪街道或者駅。前一日 17:00 前打電話預約。',links:[LINKS.kiraraTel]},
@@ -482,6 +482,7 @@ function tagPill(t){
   if(t==='要訂位')return '<span class="pill info">要訂位</span>';
   if(t==='已決定')return '<span class="pill ok">已決定</span>';
   if(t==='已劃位')return '<span class="pill ok">已劃位</span>';
+  if(t==='已訂位')return '<span class="pill ok">已訂位</span>';
   if(t==='可選')return '<span class="pill warn">可選</span>';
   return '<span class="pill">'+esc(t)+'</span>';
 }
@@ -530,7 +531,7 @@ function vOverview(){
     '</ul></section>';
   h+='</div>';
   h+='<section class="card stack prose"><h3>點樣用</h3><ul>'+
-    '<li>行程已經定咗，4 晚酒店全部已訂。仲要揀：第 1、4 日晚餐點樣排（「決定」分頁）。揀完喺「決定」分頁按「複製我的意見」，WhatsApp 傳俾 Clinton。</li>'+
+    '<li>行程已經定咗，4 晚酒店同第 1、4 日晚餐都已經決定。有意見可以喺「決定」分頁寫低，按「複製我的意見」，WhatsApp 傳俾 Clinton。</li>'+
     '<li>要訂嘅餐廳同火車，喺「分工表」同每日行程都有訂位連結。標住「要再確認」嘅資料，出發前要再睇一次。</li></ul>'+
     '<p class="small muted" style="margin:0">共享版本最後更新：'+esc(s.updated||'—')+'</p></section>';
   return h;
@@ -842,8 +843,8 @@ function vInfo(){
     '<tr><th>合計</th><th></th><th style="text-align:right" class="mono">約 ¥16,000</th></tr><tr><th>北九州 3 日 Pass（2026 年 4 月價）</th><th>1/19–21</th><th style="text-align:right" class="mono">¥15,000</th></tr></tbody></table></div>'+
     '<p class="small muted" style="margin:0">除咗第一行（JR 官網價），其他係估算。Pass 每人大約慳 ¥1,000。Pass 唔包山陽新幹線（小倉↔博多）。</p></section>';
   h+='<section class="card stack"><h3>預算估算（4 人）</h3><div class="tablebox"><table class="t"><thead><tr><th>項目</th><th style="text-align:right">大約</th></tr></thead><tbody>'+
-    tr2('機票（已訂）','—')+tr2('第 1 晚 静鉄プレジオ × 2 間（已付，包早餐）','HK$1,268')+tr2('第 2 晚 美星 × 2 間（一泊二食，1/10 扣款）','¥120,893')+tr2('第 3 晚 松葉屋 × 2 間（一泊二食，1/14 扣款）','US$690.73')+tr2('第 4 晚 LAMP LIGHT BOOKS × 2 間（已付）','HK$1,318')+tr2('住宿稅、入湯稅（到時付）','約 ¥3,000')+tr2('JR 北九州 3 日 Pass × 4（已買，Klook）','約 ¥60,000')+tr2('網上劃位費（1/19、1/20 已付）','¥8,000')+tr2('其他交通（西鐵、地鐵、的士）','約 ¥6,000／人')+tr2('景點門票（地獄、紀念館、庭園）','約 ¥3,500／人')+tr2('えん酵素浴','要問價')+
-    '</tbody></table></div><p class="small muted" style="margin:0">4 晚都係 Agoda 實價（連稅）。外幣扣款按扣款日匯率。午餐、第 1、4 日晚餐、ヤマト運費同手信未計。</p></section>';
+    tr2('機票（已訂）','—')+tr2('第 1 晚 静鉄プレジオ × 2 間（已付，包早餐）','HK$1,268')+tr2('第 2 晚 美星 × 2 間（一泊二食，1/10 扣款）','¥120,893')+tr2('第 3 晚 松葉屋 × 2 間（一泊二食，1/14 扣款）','US$690.73')+tr2('第 4 晚 LAMP LIGHT BOOKS × 2 間（已付）','HK$1,318')+tr2('住宿稅、入湯稅（到時付）','約 ¥3,000')+tr2('第 1 日晚餐 とり田（已訂，到店付）','約 ¥45,760')+tr2('JR 北九州 3 日 Pass × 4（已買，Klook）','約 ¥60,000')+tr2('網上劃位費（1/19、1/20 已付）','¥8,000')+tr2('其他交通（西鐵、地鐵、的士）','約 ¥6,000／人')+tr2('景點門票（地獄、紀念館、庭園）','約 ¥3,500／人')+tr2('えん酵素浴','要問價')+
+    '</tbody></table></div><p class="small muted" style="margin:0">4 晚都係 Agoda 實價（連稅）。外幣扣款按扣款日匯率。午餐、第 4 日晚餐、ヤマト運費同手信未計。</p></section>';
   h+='<section class="card stack prose"><h3>要再確認</h3><ul>'+
     ['HK Express 福岡櫃位截止時間同行李額度','1 月 18 日朝早去機場嘅交通（機場快線頭班車時間）','太宰府西鐵班次','笑う魚 1 月 21 日網上預約幾時開放','えん 價錢、男女同房','九州鐵道紀念館入場費（¥300 定 ¥500）','地獄巡禮共通券價錢','日本新退稅制度細節'].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+
     '</ul></section>';
