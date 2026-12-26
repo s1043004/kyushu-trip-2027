@@ -247,7 +247,7 @@ table.t td.num{text-align:right;font-family:var(--f-mono);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 <div id="app"><p class="boot">載入中…</p></div>
-<script type="application/json" id="trip-state">{"v":2,"updated":"2026-12-25","decisions":{"route":"a","d1pm":"a","d2train":"b","d3move":"a","d4am":"b","d5am":"a","dinners":"a"},"hotelPick":{},"hotelBooked":{},"tasks":{"t1":{"owner":"clinton","status":"done","note":""},"t2":{"owner":"wife","status":"done","note":""},"t3":{"owner":"wife","status":"done","note":""},"t4":{"owner":"wife","status":"done","note":""},"t5":{"owner":"wife","status":"todo","note":""},"t6":{"owner":"clinton","status":"done","note":""},"t7":{"owner":"clinton","status":"done","note":""},"t8":{"owner":"clinton","status":"done","note":""},"t9":{"owner":"clinton","status":"done","note":""},"t10":{"owner":"sis","status":"todo","note":""},"t11":{"owner":"sis","status":"done","note":""},"t12":{"owner":"sis","status":"todo","note":""},"t13":{"owner":"clinton","status":"todo","note":""},"t14":{"owner":"clinton","status":"todo","note":""},"t15":{"owner":"clinton","status":"todo","note":""},"t19":{"owner":"wife","status":"done","note":""},"t20":{"owner":"clinton","status":"todo","note":""},"t21":{"owner":"clinton","status":"todo","note":""},"t22":{"owner":"clinton","status":"done","note":""},"t25":{"owner":"clinton","status":"todo","note":""},"t26":{"owner":"sis","status":"todo","note":""},"t27":{"owner":"clinton","status":"todo","note":""}},"family":{"wife":{"k":{"route":"a","d1pm":"b","d2train":"a","d3move":"a","d4am":"b","d4dinner":"b","d5am":"a"},"c":[],"n":{},"t":"2026-11-22"},"sis":{"k":{"route":"a","d1pm":"a","d2train":"a","d3move":"a","d4am":"b","d4dinner":"a","d5am":"a"},"c":[],"n":{"general":"想有一餐係食鰻魚飯，朋友推介藤う那，唔知你哋識唔識其他地方。"},"t":"2026-11-26"}}}</script>
+<script type="application/json" id="trip-state">{"v":2,"updated":"2026-12-26","decisions":{"route":"a","d1pm":"a","d2train":"b","d3move":"a","d4am":"b","d5am":"a","dinners":"a"},"hotelPick":{},"hotelBooked":{},"tasks":{"t1":{"owner":"clinton","status":"done","note":""},"t2":{"owner":"wife","status":"done","note":""},"t3":{"owner":"wife","status":"done","note":""},"t4":{"owner":"wife","status":"done","note":""},"t5":{"owner":"wife","status":"todo","note":""},"t6":{"owner":"clinton","status":"done","note":""},"t7":{"owner":"clinton","status":"done","note":""},"t8":{"owner":"clinton","status":"done","note":""},"t9":{"owner":"clinton","status":"done","note":""},"t10":{"owner":"sis","status":"todo","note":""},"t11":{"owner":"sis","status":"done","note":""},"t12":{"owner":"sis","status":"todo","note":""},"t13":{"owner":"clinton","status":"todo","note":""},"t14":{"owner":"clinton","status":"todo","note":""},"t15":{"owner":"clinton","status":"todo","note":""},"t19":{"owner":"wife","status":"done","note":""},"t20":{"owner":"clinton","status":"todo","note":""},"t21":{"owner":"clinton","status":"todo","note":""},"t22":{"owner":"clinton","status":"done","note":""},"t25":{"owner":"clinton","status":"todo","note":""},"t26":{"owner":"sis","status":"todo","note":""},"t27":{"owner":"clinton","status":"todo","note":""}},"family":{"wife":{"k":{"route":"a","d1pm":"b","d2train":"a","d3move":"a","d4am":"b","d4dinner":"b","d5am":"a"},"c":[],"n":{},"t":"2026-11-22"},"sis":{"k":{"route":"a","d1pm":"a","d2train":"a","d3move":"a","d4am":"b","d4dinner":"a","d5am":"a"},"c":[],"n":{"general":"想有一餐係食鰻魚飯，朋友推介藤う那，唔知你哋識唔識其他地方。"},"t":"2026-11-26"}}}</script>
 <script id="trip-app">(function main(){
 "use strict";
 var PAGE_HEAD='<title>北九州家庭遊 2027</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">';
@@ -369,17 +369,18 @@ var DAYS=[
    {t:'21:00',title:'宵夜：中洲屋台（可選）',mode:'食',p:'nakasu',optional:true,tags:['可選'],desc:'Charlotte、Clinton、Lorraine 飲啤酒傾偈。由笑う魚搭的士去中洲約 6 分鐘，或者行約 20 分鐘；天神屋台（渡辺通一帶）更近，行約 10 分鐘。那珂川邊嘅屋台，約 18:00–24:00；每檔 7–8 個位，有啲收「お通し」。推介：やまちゃん（拉麵）、武ちゃん（餃子）、伸龍（燒拉麵、明太子雞翼）。夜晚好凍，著夠衣服。食完搭的士返酒店（約 5 分鐘），或者行約 20 分鐘。'}
   ]},
  {id:'d5',n:5,date:'1月22日（五）',title:'大濠公園・酵素浴・鰻魚飯 → 回港',color:'var(--d5)',night:'—（18:00 航班）',
-  areas:[{name:'福岡市',pts:['hotel4','ohori','megumi','fuuna','tenjin','airport']}],
+  areas:[{name:'福岡市',pts:['hotel4','ohori','tenjin','megumi','fuuna','airport']}],
   items:[
    {t:'08:30',title:'早餐，退房，行李寄存酒店',mode:'步行',p:'hotel4',desc:''},
    {t:'09:15',title:'大濠公園',mode:'地鐵',p:'ohori',tags:['已決定'],desc:'酒店行去赤坂站約 6 分鐘，搭地鐵空港線去大濠公園 1 個站。湖邊散步，湖邊 Starbucks，日本庭園 ¥250。'},
-   {t:'10:20',title:'大濠公園 → 天神 → 大橋',mode:'西鐵',desc:'地鐵空港線去天神 2 個站，行去西鉄福岡（天神）駅，搭西鐵去大橋約 5 分鐘，再行 3 分鐘。成程預 35 分鐘。'},
-   {t:'11:00',title:'酵素浴：酵素風呂めぐみ（4 位）',mode:'步行',p:'megumi',tags:['願望清單','已決定','要訂位'],desc:'4 個人一齊去：Clinton＋Charlotte 一組，媽媽＋Lorraine 一組。檜木粉酵素浴，1 室 60 分鐘 ¥4,800（2 位點計要問），連換衫沖身預 90 分鐘，包酵素著、毛巾。男士只限情侶／夫婦一齊嚟。店舖得 2 個浴位，如果唔可以同時做就要分兩輪，午餐要推遲。要用 LINE 或者電話預約，未訂。',links:[LINKS.megumi,LINKS.megumiHp]},
-   {t:'13:00',title:'午餐：博多うなぎ屋 藤う那 天神本店',mode:'食',p:'fuuna',tags:['Lorraine 推介'],desc:'鰻魚飯，Lorraine 朋友推介。大名 西鉄グランドホテル 1 樓，由めぐみ搭西鐵返天神，再行幾分鐘，成程預 30 分鐘。11:00–21:00，冇定休日。Savor Japan 有中文網上訂位。另一間分店喺博多駅東。',links:[LINKS.fuuna]},
-   {t:'14:00',title:'天神買手信',mode:'步行',p:'tenjin',desc:'大丸、岩田屋、天神地下街。2026 年 11 月起日本改為「先付稅、離境退稅」，記得留收據。'},
-   {t:'14:45',title:'返酒店攞行李',mode:'步行',p:'hotel4',desc:'由天神行返酒店約 8 分鐘。'},
-   {t:'15:00',title:'的士或巴士去機場國際線',mode:'的士',p:'airport',desc:'的士約 25 分鐘（4 人連行李要大型的士，或者分 2 架）。或者赤坂／天神搭地鐵去博多駅，再喺筑紫口轉直行巴士約 20–25 分鐘。'},
-   {t:'15:30',title:'機場：退稅、check-in、食嘢',mode:'步行',p:'airport',desc:'HK Express 櫃位開機前 60 分鐘截止（17:00），要再確認福岡嘅時間。'},
+   {t:'10:20',title:'搭地鐵去天神，之後分兩組',mode:'地鐵',p:'tenjin',desc:'地鐵空港線去天神 2 個站。Clinton＋Charlotte 即刻轉西鐵去大橋（約 5 分鐘，再行 3 分鐘）。媽媽＋Lorraine 留喺天神買手信（大丸、岩田屋、天神地下街）。'},
+   {t:'11:00',title:'酵素浴 第 1 組：Clinton＋Charlotte',mode:'步行',p:'megumi',tags:['願望清單','已決定','要訂位'],desc:'酵素風呂めぐみ，檜木粉酵素浴，每位 ¥3,800。店舖有 2 間完全個室，每次最多 2 位，所以分兩組。著住衫入，紋身冇問題。店舖已經回覆有位，要用 LINE 覆實。',links:[LINKS.megumi,LINKS.megumiHp]},
+   {t:'11:45',title:'媽媽＋Lorraine 由天神去大橋',mode:'西鐵',p:'megumi',desc:'西鐵約 5 分鐘，再行 3 分鐘，12:05 前到。去之前食少少嘢、飲夠水，因為午餐 14:15 先食。'},
+   {t:'12:15',title:'酵素浴 第 2 組：媽媽＋Lorraine',mode:'步行',p:'megumi',tags:['願望清單','已決定','要訂位'],desc:'每位 ¥3,800，估計約 13:30–13:45 完。媽媽唔舒服就即刻停。同一時間 Clinton＋Charlotte 返天神（約 12:50 到）買手信、飲咖啡。做完由大橋搭西鐵返天神，成程預 30 分鐘。',links:[LINKS.megumi]},
+   {t:'14:15',title:'午餐：博多うなぎ屋 藤う那 天神本店',mode:'食',p:'fuuna',tags:['Lorraine 推介','要訂位'],desc:'4 個人喺餐廳集合，先到先叫嘢食。鰻魚飯，Lorraine 朋友推介。大名 西鉄グランドホテル 1 樓，天神駅行約 5 分鐘。11:00–21:00，冇定休日。Savor Japan 有中文網上訂位。15:00 前要走。',links:[LINKS.fuuna]},
+   {t:'15:05',title:'返酒店攞行李',mode:'步行',p:'hotel4',desc:'由藤う那行返酒店約 4 分鐘。'},
+   {t:'15:15',title:'的士去機場國際線',mode:'的士',p:'airport',desc:'約 25 分鐘（4 人連行李要大型的士，或者分 2 架）。請酒店 15:15 前幫手叫車。'},
+   {t:'15:45',title:'機場：退稅、check-in、食嘢',mode:'步行',p:'airport',desc:'HK Express 櫃位開機前 60 分鐘截止（17:00），要再確認福岡嘅時間。2026 年 11 月起日本改為「先付稅、離境退稅」，記得留收據。'},
    {t:'18:00',title:'UO639 福岡 → 香港 21:00',mode:'飛機',p:'airport',desc:'到香港機場客運大樓 1。',links:[LINKS.hkx]}
   ]}
 ];
@@ -424,7 +425,7 @@ var TASKS=[
  {id:'t2',title:'訂由布院旅館（1月19日）',due:'2026-12-08',note:'已訂：由布岳一望の宿 美星，2 間獨立豪華雙床房，一泊二食。1 月 10 日扣款，1 月 11 日或之前免費取消。'},
  {id:'t3',title:'訂別府旅館（1月20日）',due:'2026-12-08',note:'已訂：旅亭 松葉屋 高級日式客房，一泊二食。1 月 14 日扣款，1 月 15 日或之前免費取消。'},
  {id:'t4',title:'訂 博多炉端スタイル 笑う魚（1月21日 19:15，4 位）',due:'2026-12-23',note:'已訂（Google 預約）。要取消就最少提前 24 小時。',links:[LINKS.warauWeb]},
- {id:'t5',title:'訂 酵素風呂めぐみ（1月22日 11:00，4 位）',due:'2026-12-27',note:'用 LINE 預約（官網有連結）。12 月 29 日至 1 月 5 日休息，最好 12 月 28 日（日本時間）前問。要問：4 位可唔可以同時做、男女同房、價錢、紋身、媽媽適唔適合。如果訂唔到，後備係えん嘅カップルプラン（2 位 ¥22,000，只限電話），女士可以另外訂普通入浴。',links:[LINKS.megumi,LINKS.megumiHp,LINKS.enTel]},
+ {id:'t5',title:'覆實 酵素風呂めぐみ（1月22日 11:00 同 12:15）',due:'2026-12-27',note:'店舖已回覆：11:00 Clinton＋Charlotte，12:15 媽媽＋Lorraine，每位 ¥3,800，4 位 ¥15,200，紋身冇問題。要用 LINE 覆實，順便問媽媽適唔適合。12 月 29 日至 1 月 5 日休息。如果最後訂唔到，後備係えん（只限電話）。',links:[LINKS.megumi,LINKS.megumiHp,LINKS.enTel]},
  {id:'t6',title:'買 JR 北九州 3 日 Pass（1月19–21日）',due:'2026-12-15',note:'已買：Klook，4 位成人，1 月 19 日開始用。要換實體 Pass（睇「換 JR Pass」）。',links:[LINKS.jrhow]},
  {id:'t7',title:'劃位：特急ゆふ 73 博多→由布院（1月19日 10:11）',due:'2026-12-19',note:'已劃位：3 號車 11A、11B、12A、12B。網上劃位費 ¥4,000（4 人）。',links:[LINKS.jrseat]},
  {id:'t8',title:'劃位：特急ゆふ 73 由布院→別府（1月20日 12:32）',due:'2026-12-20',note:'已劃位：2 號車 8A、8B、9A、9B。網上劃位費 ¥4,000（4 人）。',links:[LINKS.jrseat]},
@@ -432,7 +433,7 @@ var TASKS=[
  {id:'t27',title:'換 JR Pass，攞劃位車票（4 人）',due:'2027-01-18',note:'帶 Klook 憑證、4 本護照，同埋網上劃位嗰張信用卡。福岡機場 JR Pass 兌換櫃位 09:00–17:00（第 1 日落機就可以換）；博多駅 07:00–22:00。1 月 19 日 10:11 開車前一定要攞到劃位車票。',links:[LINKS.jrpick]},
  {id:'t19',title:'訂 とり田 博多本店（1月18日 18:30，4 位）',due:'2026-12-18',note:'已訂（TableCheck）：桌座，博多コース × 4（¥35,200），另加刺身拼盤 ¥10,560，到店付款。24 小時內取消或者改人數收全數。',links:[LINKS.toriden]},
  {id:'t25',title:'電郵 LAMP LIGHT：代收ヤマト大行李',due:'2027-01-12',note:'講明 1 月 19 日由静鉄プレジオ寄出，1 月 21 日到，寫訂房人全名。睇「酒店」分頁「大行李安排」。',links:[LINKS.lampMail]},
- {id:'t26',title:'訂 藤う那 天神本店（1月22日 13:00，4 位）',due:'2027-01-08',note:'Savor Japan 有中文網上訂位；或者打 092-732-0606。',links:[LINKS.fuuna]},
+ {id:'t26',title:'訂 藤う那 天神本店（1月22日 14:15，4 位）',due:'2027-01-08',note:'Savor Japan 有中文網上訂位；或者打 092-732-0606。',links:[LINKS.fuuna]},
  {id:'t10',title:'預約美星接送',due:'2027-01-10',note:'由布院駅 → 美星（免費），同埋退房去湯之坪街道或者駅。前一日 17:00 前打電話預約。',links:[LINKS.kiraraTel]},
  {id:'t11',title:'旅遊保險（4 人）',due:'2026-12-31',note:'已買：Klook 旅遊保「精選」計劃（AXA 安盛承保），全球，1 月 18–22 日。出發前要對承保表：4 個人嘅名、日期，同埋睇媽媽舊患同年齡限制。',links:[LINKS.insTel,LINKS.insWeb]},
  {id:'t12',title:'媽媽用品：羽絨、頸巾、暖包、常用藥',due:'2027-01-12',note:'媽媽怕凍。'},
@@ -711,7 +712,7 @@ function luggageCard(){
    ['1 月 19 日 08:00 · 静鉄プレジオ','退房時喺前台用ヤマト宅急便寄大行李去 LAMP LIGHT BOOKS HOTEL，指定 1 月 21 日到。單上寫訂房人全名（同 Agoda 張單一樣）同入住日期 1/21。福岡縣內每件約 ¥2,000–2,700，喺前台付。'],
    ['1 月 19–21 日 · 由布院、別府、門司港','每人只帶細袋：2 晚衫褲、藥、充電器。旅館有浴衣同毛巾。'],
    ['1 月 21 日 17:45 · LAMP LIGHT BOOKS HOTEL','入住時攞返大行李。'],
-   ['1 月 22 日 10:00 · LAMP LIGHT BOOKS HOTEL','退房後行李寄存酒店，14:45 返嚟攞，再去機場。']
+   ['1 月 22 日 10:00 · LAMP LIGHT BOOKS HOTEL','退房後行李寄存酒店，15:05 返嚟攞，再去機場。']
   ];
   return '<section class="card stack" style="--dc:var(--d4);border-top:6px solid var(--dc)"><div class="section-head"><div><span class="eyebrow">第 2 至 5 日</span><h2>大行李安排</h2></div></div>'+
     '<ol class="lug">'+L.map(function(x){return '<li><b>'+esc(x[0])+'</b><br><span class="small muted">'+esc(x[1])+'</span></li>';}).join('')+'</ol>'+
@@ -832,7 +833,7 @@ function vInfo(){
   var h='<div class="grid2">';
   h+='<section class="card stack prose"><h3>天氣同衣著（1 月中）</h3><ul><li>福岡約 3–10°C，別府約 2–10°C。</li><li>由布院最凍，清晨可以低過 0°C，有機會落雪。</li><li>帶羽絨、頸巾、手套、暖包、潤膚膏。旅館有浴衣同拖鞋。</li></ul></section>';
   h+='<section class="card stack prose"><h3>媽媽</h3><ul><li>媽媽怕凍：晚餐全部揀室內，中洲屋台宵夜佢可以返酒店休息。</li><li>出街帶暖包、頸巾；朝早金鱗湖晨霧好凍，可以留喺旅館。</li><li>酵素浴好熱，媽媽會一齊做：預約時問清楚適唔適合，飲夠水，唔舒服就即刻停。</li></ul></section>';
-  h+='<section class="card stack prose"><h3>紋身同溫泉</h3><ul><li>大部分公眾大浴場唔准紋身。</li><li>由布院美星：兩間房都有半露天溫泉，冇問題。</li><li>別府松葉屋：館內有免費貸切風呂（唔使預約，每組 45 分鐘），紋身都用得。</li><li>酵素浴：めぐみ嘅網頁冇寫紋身規定，預約時要問。</li></ul></section>';
+  h+='<section class="card stack prose"><h3>紋身同溫泉</h3><ul><li>大部分公眾大浴場唔准紋身。</li><li>由布院美星：兩間房都有半露天溫泉，冇問題。</li><li>別府松葉屋：館內有免費貸切風呂（唔使預約，每組 45 分鐘），紋身都用得。</li><li>酵素浴：めぐみ已回覆，著住衫入，紋身冇問題。</li></ul></section>';
   h+='<section class="card stack prose"><h3>旅遊保險（已買）</h3><ul><li>Klook 旅遊保「精選」計劃，AXA 安盛承保，全球，1 月 18–22 日。</li><li>緊急援助（24 小時）：<a href="tel:+85228944660">+852 2894 4660</a>。打電話時講保單編號（喺 Clinton 嘅電郵）。</li><li>保障上限（Klook 網頁）：醫療 HK$1,000,000；緊急醫療運送 HK$1,000,000；取消或者提早結束旅程各 HK$25,000；行李同個人物品 HK$15,000；行李延誤 HK$1,000；個人責任 HK$1,000,000。</li><li>條件：每個受保人都要有香港身份證，行程要由香港出發。</li><li>索償：旅程完結後 31 日內，用 Emma by AXA app 或者電郵 travel.claims@axa.com.hk。睇醫生、延誤、唔見嘢都要留單據同證明。</li></ul></section>';
   h+='<section class="card stack prose"><h3>實用資料</h3><ul><li>日本比香港快 1 小時，比多倫多快 14 小時（1 月）。頁面所有時間都係日本時間。</li><li>報警 110；救護車、火警 119。入境處協助求助熱線（海外）：+852 1868。</li><li>HK Express 喺香港機場客運大樓 2（U 行）check-in，櫃位開機前 60 分鐘截止；回程到客運大樓 1。</li><li>IC 卡（SUGOCA／Suica）用得喺地鐵、巴士、便利店。</li><li>2026 年 11 月起日本改為「先付稅、離境退稅」，買嘢留收據，喺機場辦手續（細節要再確認）。</li></ul></section>';
   h+='</div>';
@@ -847,10 +848,10 @@ function vInfo(){
     '<tr><th>合計</th><th></th><th style="text-align:right" class="mono">約 ¥16,000</th></tr><tr><th>北九州 3 日 Pass（2026 年 4 月價）</th><th>1/19–21</th><th style="text-align:right" class="mono">¥15,000</th></tr></tbody></table></div>'+
     '<p class="small muted" style="margin:0">除咗第一行（JR 官網價），其他係估算。Pass 每人大約慳 ¥1,000。Pass 唔包山陽新幹線（小倉↔博多）。</p></section>';
   h+='<section class="card stack"><h3>預算估算（4 人）</h3><div class="tablebox"><table class="t"><thead><tr><th>項目</th><th style="text-align:right">大約</th></tr></thead><tbody>'+
-    tr2('機票（已訂）','—')+tr2('第 1 晚 静鉄プレジオ × 2 間（已付，包早餐）','HK$1,268')+tr2('第 2 晚 美星 × 2 間（一泊二食，1/10 扣款）','¥120,893')+tr2('第 3 晚 松葉屋 × 2 間（一泊二食，1/14 扣款）','US$690.73')+tr2('第 4 晚 LAMP LIGHT BOOKS × 2 間（已付）','HK$1,318')+tr2('住宿稅、入湯稅（到時付）','約 ¥3,000')+tr2('第 1 日晚餐 とり田（已訂，到店付）','約 ¥45,760')+tr2('JR 北九州 3 日 Pass × 4（已買，Klook）','約 ¥60,000')+tr2('網上劃位費（3 程，已付）','¥12,000')+tr2('其他交通（西鐵、地鐵、的士）','約 ¥6,000／人')+tr2('景點門票（地獄、紀念館、庭園）','約 ¥3,500／人')+tr2('旅遊保險（已買，Klook）','已付')+tr2('酵素浴 めぐみ × 4 位（未訂，價錢要確認）','約 ¥19,200')+
+    tr2('機票（已訂）','—')+tr2('第 1 晚 静鉄プレジオ × 2 間（已付，包早餐）','HK$1,268')+tr2('第 2 晚 美星 × 2 間（一泊二食，1/10 扣款）','¥120,893')+tr2('第 3 晚 松葉屋 × 2 間（一泊二食，1/14 扣款）','US$690.73')+tr2('第 4 晚 LAMP LIGHT BOOKS × 2 間（已付）','HK$1,318')+tr2('住宿稅、入湯稅（到時付）','約 ¥3,000')+tr2('第 1 日晚餐 とり田（已訂，到店付）','約 ¥45,760')+tr2('JR 北九州 3 日 Pass × 4（已買，Klook）','約 ¥60,000')+tr2('網上劃位費（3 程，已付）','¥12,000')+tr2('其他交通（西鐵、地鐵、的士）','約 ¥6,000／人')+tr2('景點門票（地獄、紀念館、庭園）','約 ¥3,500／人')+tr2('旅遊保險（已買，Klook）','已付')+tr2('酵素浴 めぐみ × 4 位（¥3,800／位，到店付）','¥15,200')+
     '</tbody></table></div><p class="small muted" style="margin:0">4 晚都係 Agoda 實價（連稅）。外幣扣款按扣款日匯率。午餐、第 4 日晚餐、ヤマト運費同手信未計。</p></section>';
   h+='<section class="card stack prose"><h3>要再確認</h3><ul>'+
-    ['HK Express 福岡櫃位截止時間同行李額度','1 月 18 日朝早去機場嘅交通（機場快線頭班車時間）','太宰府西鐵班次','酵素浴：4 位可唔可以同時做、男女同房、價錢、紋身','保險：4 個人嘅名、媽媽舊患同年齡限制','九州鐵道紀念館入場費（¥300 定 ¥500）','地獄巡禮共通券價錢','日本新退稅制度細節'].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+
+    ['HK Express 福岡櫃位截止時間同行李額度','1 月 18 日朝早去機場嘅交通（機場快線頭班車時間）','太宰府西鐵班次','酵素浴：用 LINE 覆實兩個時間、媽媽適唔適合','保險：4 個人嘅名、媽媽舊患同年齡限制','九州鐵道紀念館入場費（¥300 定 ¥500）','地獄巡禮共通券價錢','日本新退稅制度細節'].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+
     '</ul></section>';
   h+='<section class="card stack prose"><h3>訂位同聯絡連結</h3><ul>'+
     [['旅遊保險',LINKS.insTel],['旅遊保險',LINKS.insWeb],['機票',LINKS.hkx],['入境',LINKS.vjw],['火車 Pass',LINKS.jrpass],['火車劃位',LINKS.jrseat],['第 1 日晚餐',LINKS.toriden],['換 JR Pass',LINKS.jrpick],['第 4 日晚餐',LINKS.warauWeb],['第 5 日酵素浴',LINKS.megumi],['第 5 日酵素浴',LINKS.megumiHp],['第 5 日午餐',LINKS.fuuna],['由布院接送',LINKS.kiraraTel],['大行李',LINKS.lampMail]].map(function(x){var ext=/^https?:/.test(x[1][1]);return '<li>'+esc(x[0])+'：<a href="'+esc(x[1][1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(x[1][0])+(ext?' ↗':'')+'</a></li>';}).join('')+
